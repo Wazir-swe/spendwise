@@ -1,5 +1,7 @@
 # SpendWise: a learning project
 
+My Name is Sami AKA "Wazir-swe" 
+
 A small **expense tracker** built to teach six tools at once, by using them together the way real teams do:
 
 | Tool | What it does in this project |
