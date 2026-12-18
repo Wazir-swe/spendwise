@@ -1,0 +1,6 @@
+# Keep Linux line endings for files that run inside Docker containers (Linux),
+# even when you edit them on Windows.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf

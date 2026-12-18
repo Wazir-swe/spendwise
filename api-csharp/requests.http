@@ -1,0 +1,52 @@
+### Try the API straight from VS Code (REST Client extension) or Visual Studio.
+### Click "Send Request" above each block.
+
+@baseUrl = http://localhost:5000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Create an expense
+POST {{baseUrl}}/api/expenses
+Content-Type: application/json
+
+{
+  "description": "Lunch with friends",
+  "amount": 45.50,
+  "category": "food",
+  "date": "2026-12-18"
+}
+
+### List all expenses
+GET {{baseUrl}}/api/expenses
+
+### Filter: only food in December 2026
+GET {{baseUrl}}/api/expenses?category=food&month=2026-12
+
+### Get one expense (paste an id from the list above)
+GET {{baseUrl}}/api/expenses/PASTE_ID_HERE
+
+### Update it
+PUT {{baseUrl}}/api/expenses/PASTE_ID_HERE
+Content-Type: application/json
+
+{
+  "description": "Lunch with friends (shared)",
+  "amount": 22.75,
+  "category": "food",
+  "date": "2026-12-18"
+}
+
+### Delete it
+DELETE {{baseUrl}}/api/expenses/PASTE_ID_HERE
+
+### A bad request (watch the 400 response and the error messages)
+POST {{baseUrl}}/api/expenses
+Content-Type: application/json
+
+{
+  "description": "",
+  "amount": -3,
+  "category": "pizza",
+  "date": "yesterday"
+}

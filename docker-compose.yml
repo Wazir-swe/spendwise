@@ -1,0 +1,45 @@
+# One command starts everything:   docker compose up --build
+# Stop everything:                  docker compose down
+#
+#   your browser / Python CLI
+#          |
+#          v
+#   [reports  :8000] --REST--> [api :5000] --gRPC--> [firebase emulator :8081]
+#    Python/FastAPI             C#/ASP.NET            Firestore database
+#
+# Inside this network, services find each other by name (http://api:8080, firebase:8081).
+# The "ports" lines make them reachable from your Windows machine as localhost:<left number>.
+
+services:
+  firebase:
+    build: ./firebase
+    ports:
+      - "4000:4000"   # Emulator UI  -> http://localhost:4000
+      - "8081:8081"   # Firestore    (used by the API)
+      - "4400:4400"   # Emulator hub (used by the UI)
+      - "9150:9150"   # Live updates (used by the UI)
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:8081').then(()=>process.exit(0)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build: ./api-csharp
+    ports:
+      - "5000:8080"   # http://localhost:5000
+    environment:
+      FIRESTORE_EMULATOR_HOST: firebase:8081
+      Firebase__ProjectId: demo-spendwise
+    depends_on:
+      firebase:
+        condition: service_healthy
+
+  reports:
+    build: ./reports-python
+    ports:
+      - "8000:8000"   # http://localhost:8000/docs
+    environment:
+      API_BASE_URL: http://api:8080
+    depends_on:
+      - api

@@ -1,0 +1,30 @@
+# --- C# / .NET build output ---
+bin/
+obj/
+*.user
+.vs/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# --- Firebase emulator logs and data exports ---
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+emulator-data/
+
+# --- Secrets: NEVER commit these ---
+.env
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# --- Editors / OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+.DS_Store
